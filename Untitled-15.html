@@ -1,0 +1,68 @@
+// Appliance.java
+class Appliance {
+    String brand;
+    int power;
+
+    Appliance(String brand, int power) {
+        this.brand = brand;
+        this.power = power;
+    }
+
+    void operate() {
+        System.out.println(brand + " работает.");
+    }
+}
+
+class Refrigerator extends Appliance {
+    double temperature; // текущая температура
+
+    Refrigerator(String brand, int power, double temperature) {
+        super(brand, power);
+        this.temperature = temperature;
+    }
+
+    @Override
+    void operate() {
+        System.out.println(brand + " холодильник поддерживает температуру " + temperature + "°C.");
+    }
+}
+
+class WashingMachine extends Appliance {
+    int spinSpeed; // скорость отжима
+
+    WashingMachine(String brand, int power, int spinSpeed) {
+        super(brand, power);
+        this.spinSpeed = spinSpeed;
+    }
+
+    @Override
+    void operate() {
+        System.out.println(brand + " стиральная машина стирает бельё. Отжим: " + spinSpeed + " об/мин.");
+    }
+}
+
+class Microwave extends Appliance {
+    int volume; // объём в литрах
+
+    Microwave(String brand, int power, int volume) {
+        super(brand, power);
+        this.volume = volume;
+    }
+
+    @Override
+    void operate() {
+        System.out.println(brand + " микроволновка разогревает еду. Объём: " + volume + " л.");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Refrigerator fridge = new Refrigerator("LG", 150, -18);
+        WashingMachine washer = new WashingMachine("Samsung", 500, 1200);
+        Microwave microwave = new Microwave("Panasonic", 800, 25);
+
+        fridge.operate();
+        washer.operate();
+        microwave.operate();
+    }
+}
